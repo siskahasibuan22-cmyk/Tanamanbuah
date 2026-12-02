@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Petualangan Seru Mengenal Tanaman Buah</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-sky: #E0F7FA;
+    --bg-grass: #C8E6C9;
+    --primary: #FF7043;
+    --primary-shadow: #D84315;
+    --secondary: #4DB6AC;
+    --secondary-shadow: #00796B;
+    --accent: #FFD54F;
+    --accent-shadow: #FFA000;
+    --purple: #9575CD;
+    --purple-shadow: #512DA8;
+    --pink: #F06292;
+    --pink-shadow: #C2185B;
+    --text-dark: #2E3B3E;
+    --card-bg: #FFFFFF;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Fredoka', 'Nunito', sans-serif;
+    background: linear-gradient(180deg, var(--bg-sky) 0%, #FFF9C4 60%, var(--bg-grass) 100%);
+    min-height: 100vh;
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* Header & Navigasi */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 4px solid #FFE082;
+  }
+
+  .nav-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn-3d {
+    border: none;
+    border-radius: 20px;
+    padding: 12px 22px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .btn-3d:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 rgba(0,0,0,0.2) !important;
+  }
+
+  .btn-orange { background: var(--primary); box-shadow: 0 6px 0 var(--primary-shadow); }
+  .btn-teal { background: var(--secondary); box-shadow: 0 6px 0 var(--secondary-shadow); }
+  .btn-yellow { background: var(--accent); color: var(--text-dark); box-shadow: 0 6px 0 var(--accent-shadow); }
+  .btn-purple { background: var(--purple); box-shadow: 0 6px 0 var(--purple-shadow); }
+  .btn-pink { background: var(--pink); box-shadow: 0 6px 0 var(--pink-shadow); }
+
+  .btn-icon {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 1.4rem;
+  }
+
+  /* Container Halaman */
+  .screen {
+    display: none;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 20px;
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  @keyframes popIn {
+    0% { opacity: 0; transform: scale(0.92); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Halaman Pembuka */
+  .hero-box {
+    text-align: center;
+    background: rgba(255,255,255,0.9);
+    border-radius: 35px;
+    padding: 35px 25px;
+    border: 6px solid #FFD54F;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    margin-top: 15px;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 5vw, 3.3rem);
+    color: #E65100;
+    margin: 10px 0;
+    text-shadow: 2px 3px 0px #FFE082;
+    line-height: 1.2;
+  }
+
+  .hero-garden {
+    font-size: clamp(3rem, 8vw, 5rem);
+    margin: 15px 0;
+    animation: float 3s ease-in-out infinite;
+    letter-spacing: 8px;
+  }
+
+  .btn-start {
+    font-size: 1.8rem;
+    padding: 18px 45px;
+    border-radius: 35px;
+    margin-top: 15px;
+  }
+
+  /* Menu Utama Grid */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .menu-card {
+    background: white;
+    border-radius: 28px;
+    padding: 25px 15px;
+    text-align: center;
+    cursor: pointer;
+    border: 5px solid #E0E0E0;
+    transition: transform 0.2s;
+    box-shadow: 0 8px 0 #CFD8DC;
+  }
+
+  .menu-card:hover { transform: translateY(-5px); }
+  .menu-card:active { transform: translateY(4px); box-shadow: 0 2px 0 #CFD8DC; }
+  .menu-card .icon { font-size: 4.5rem; display: block; margin-bottom: 10px; }
+  .menu-card h2 { margin: 0; font-size: 1.5rem; color: var(--text-dark); }
+
+  /* Grid Tanaman Buah */
+  .fruit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+  }
+
+  .fruit-card {
+    background: white;
+    border-radius: 25px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    border: 4px solid #AED581;
+    box-shadow: 0 6px 0 #8BC34A;
+    transition: transform 0.15s;
+  }
+
+  .fruit-card:hover { transform: scale(1.04); }
+  .fruit-emoji { font-size: 4.8rem; display: block; margin-bottom: 8px; }
+  .fruit-name { font-size: 1.45rem; font-weight: 700; color: #33691E; }
+
+  /* Modal Detail Buah */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal-card {
+    background: white;
+    border-radius: 32px;
+    max-width: 520px;
+    width: 100%;
+    padding: 30px;
+    text-align: center;
+    border: 6px solid #FFB74D;
+    animation: popIn 0.3s ease;
+    position: relative;
+  }
+
+  /* Bagian Tanaman Interaktif */
+  .plant-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 30px;
+    padding: 25px;
+    border: 5px solid #81C784;
+  }
+
+  .plant-svg-box {
+    flex: 1 1 320px;
+    max-width: 380px;
+    text-align: center;
+  }
+
+  .plant-info-box {
+    flex: 1 1 300px;
+    background: #F1F8E9;
+    border-radius: 24px;
+    padding: 25px;
+    border: 4px dashed #AED581;
+    text-align: center;
+  }
+
+  .part-btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 15px;
+  }
+
+  /* Cerita Bergambar */
+  .story-box {
+    background: white;
+    border-radius: 32px;
+    padding: 30px;
+    text-align: center;
+    border: 6px solid #4FC3F7;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  }
+
+  .story-visual {
+    font-size: 6rem;
+    background: #E1F5FE;
+    border-radius: 25px;
+    padding: 25px;
+    margin: 15px auto;
+    max-width: 450px;
+  }
+
+  .story-text {
+    font-size: 1.65rem;
+    line-height: 1.5;
+    margin: 20px 0;
+    color: #01579B;
+  }
+
+  /* Permainan & Kuis */
+  .game-box {
+    background: white;
+    border-radius: 32px;
+    padding: 28px;
+    text-align: center;
+    border: 6px solid #BA68C8;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+  }
+
+  .option-btn {
+    background: #FFFDE7;
+    border: 4px solid #FFD54F;
+    border-radius: 22px;
+    padding: 18px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    cursor: pointer;
+    box-shadow: 0 6px 0 #FFCA28;
+    transition: 0.15s;
+  }
+
+  .option-btn:hover { background: #FFF9C4; }
+  .option-btn.correct { background: #A5D6A7; border-color: #43A047; box-shadow: 0 6px 0 #2E7D32; }
+  .option-btn.wrong { background: #EF9A9A; border-color: #E53935; box-shadow: 0 6px 0 #C62828; }
+
+  /* Form Input Anak */
+  .input-paud {
+    width: 100%;
+    max-width: 380px;
+    padding: 14px 20px;
+    font-size: 1.3rem;
+    font-family: 'Fredoka', sans-serif;
+    border: 4px solid #80CBC4;
+    border-radius: 18px;
+    margin: 8px 0;
+    text-align: center;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 2rem;
+    color: #00695C;
+    margin: 10px 0 20px 0;
+  }
+
+  .footer-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Feedback Toast Animasi */
+  .feedback-banner {
+    position: fixed;
+    top: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 35px;
+    border-radius: 30px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: white;
+    z-index: 300;
+    display: none;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    animation: popIn 0.25s ease;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER NAVIGASI -->
+<header>
+  <div class="nav-group">
+    <button class="btn-3d btn-teal" onclick="goHome()">🏠 Beranda</button>
+    <button class="btn-3d btn-yellow" id="btnBack" onclick="goBack()" style="display:none;">⬅️ Kembali</button>
+  </div>
+  <div class="nav-group">
+    <!-- TAUTAN GOOGLE DOCS PANDUAN GURU (Ganti URL di bawah sesuai milik guru) -->
+    <a id="linkPanduanGuru" href="https://docs.google.com/document/d/GANTI_DENGAN_ID_GOOGLE_DOCS_ANDA/edit" target="_blank" class="btn-3d btn-purple" title="Buka Panduan Guru di Google Docs">📘 Panduan Guru</a>
+    <button class="btn-3d btn-orange btn-icon" id="btnSound" onclick="toggleAudio()" title="Suara & Musik">🔊</button>
+  </div>
+</header>
+
+<div id="feedbackBanner" class="feedback-banner"></div>
+
+<!-- 1. HALAMAN PEMBUKA -->
+<section id="screen-intro" class="screen active">
+  <div class="hero-box">
+    <div class="hero-garden">🌳🥭🍌🍊🍎🍐🥭🥥🌺</div>
+    <h1 class="hero-title">PETUALANGAN SERU<br>MENGENAL TANAMAN BUAH</h1>
+    <p style="font-size: 1.4rem; color: #558B2F; margin: 10px 0;">Belajar Sambil Bermain untuk Anak PAUD (Usia 4–6 Tahun)</p>
+    <button class="btn-3d btn-orange btn-start" onclick="startAdventure()">▶️ MULAI BELAJAR</button>
+  </div>
+</section>
+
+<!-- MENU UTAMA -->
+<section id="screen-menu" class="screen">
+  <h1 class="section-title">Pilih Petualanganmu Hari Ini! 🌟</h1>
+  <div class="menu-grid">
+    <div class="menu-card" style="border-color:#81C784;" onclick="navigateTo('screen-fruits', 'Ayo kita mengenal berbagai tanaman buah!')">
+      <span class="icon">🍎</span>
+      <h2>Mengenal Tanaman Buah</h2>
+    </div>
+    <div class="menu-card" style="border-color:#4DB6AC;" onclick="navigateTo('screen-parts', 'Ayo belajar bagian-bagian tanaman!')">
+      <span class="icon">🌱</span>
+      <h2>Bagian Tanaman</h2>
+    </div>
+    <div class="menu-card" style="border-color:#4FC3F7;" onclick="navigateTo('screen-story', 'Dengarkan cerita tumbuhnya pohon buah!')">
+      <span class="icon">📖</span>
+      <h2>Video & Cerita</h2>
+    </div>
+    <div class="menu-card" style="border-color:#BA68C8;" onclick="navigateTo('screen-games', 'Ayo bermain permainan seru!')">
+      <span class="icon">🎮</span>
+      <h2>Permainan Interaktif</h2>
+    </div>
+    <div class="menu-card" style="border-color:#FFB74D;" onclick="navigateTo('screen-quiz-intro', 'Saatnya kuis berhadiah bintang!')">
+      <span class="icon">🏆</span>
+      <h2>Kuis Pintar</h2>
+    </div>
+  </div>
+</section>
+
+<!-- 2. MENU MENGENAL TANAMAN BUAH -->
+<section id="screen-fruits" class="screen">
+  <h1 class="section-title">Klik Gambar Tanaman Buah! 🌳</h1>
+  <div class="fruit-grid" id="fruitGrid"></div>
+  <div class="footer-nav">
+    <button class="btn-3d btn-yellow" onclick="goBack()">⬅️ Kembali</button>
+    <button class="btn-3d btn-teal" onclick="navigateTo('screen-parts')">Lanjut: Bagian Tanaman ➡️</button>
+  </div>
+</section>
+
+<!-- MODAL DETAIL TANAMAN BUAH -->
+<div id="fruitModal" class="modal-overlay" onclick="closeFruitModal(event)">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <div id="modalEmoji" style="font-size: 6.5rem;">🥭</div>
+    <h2 id="modalName" style="font-size: 2.2rem; color: #E65100; margin: 5px 0;">Pohon Mangga</h2>
+    <p id="modalDesc" style="font-size: 1.45rem; line-height: 1.5; color: #37474F;"></p>
+    <div style="display:flex; gap:12px; justify-content:center; margin-top:20px;">
+      <button class="btn-3d btn-teal" id="btnReplayVoice">🔊 Dengar Lagi</button>
+      <button class="btn-3d btn-orange" onclick="document.getElementById('fruitModal').classList.remove('active')">✔️ Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3. MENU BAGIAN TANAMAN -->
+<section id="screen-parts" class="screen">
+  <h1 class="section-title">Sentuh Bagian Tanaman Ini! 🌿</h1>
+  <div class="plant-container">
+    <div class="plant-svg-box">
+      <!-- Ilustrasi Pohon Interaktif SVG -->
+      <svg viewBox="0 0 300 340" width="100%" style="max-width:320px; cursor:pointer;">
+        <!-- Tanah -->
+        <rect x="10" y="265" width="280" height="65" rx="20" fill="#8D6E63"/>
+        <!-- Akar -->
+        <g onclick="selectPart('akar')">
+          <path d="M150 265 Q120 295 85 310 M150 265 Q150 300 145 320 M150 265 Q185 295 215 312" stroke="#D7CCC8" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <circle cx="150" cy="295" r="35" fill="transparent"/>
+        </g>
+        <!-- Batang -->
+        <g onclick="selectPart('batang')">
+          <rect x="132" y="140" width="36" height="130" rx="10" fill="#6D4C41"/>
+        </g>
+        <!-- Daun / Tajuk -->
+        <g onclick="selectPart('daun')">
+          <circle cx="150" cy="105" r="78" fill="#66BB6A"/>
+          <circle cx="95" cy="125" r="52" fill="#4CAF50"/>
+          <circle cx="205" cy="125" r="52" fill="#4CAF50"/>
+        </g>
+        <!-- Bunga -->
+        <g onclick="selectPart('bunga')">
+          <circle cx="105" cy="95" r="16" fill="#FFF176" stroke="#FBC02D" stroke-width="4"/>
+          <circle cx="105" cy="95" r="6" fill="#FF7043"/>
+          <circle cx="195" cy="90" r="16" fill="#FFF176" stroke="#FBC02D" stroke-width="4"/>
+          <circle cx="195" cy="90" r="6" fill="#FF7043"/>
+        </g>
+        <!-- Buah -->
+        <g onclick="selectPart('buah')">
+          <circle cx="145" cy="80" r="18" fill="#EF5350"/>
+          <circle cx="180" cy="135" r="18" fill="#EF5350"/>
+          <circle cx="110" cy="140" r="18" fill="#EF5350"/>
+        </g>
+      </svg>
+      <div class="part-btn-group">
+        <button class="btn-3d btn-orange" onclick="selectPart('akar')">🟤 Akar</button>
+        <button class="btn-3d btn-yellow" onclick="selectPart('batang')">🪵 Batang</button>
+        <button class="btn-3d btn-teal" onclick="selectPart('daun')">🍃 Daun</button>
+        <button class="btn-3d btn-pink" onclick="selectPart('bunga')">🌼 Bunga</button>
+        <button class="btn-3d btn-purple" onclick="selectPart('buah')">🍎 Buah</button>
+      </div>
+    </div>
+
+    <div class="plant-info-box">
+      <div id="partIcon" style="font-size: 5rem;">🌱</div>
+      <h2 id="partTitle" style="font-size: 2rem; color: #2E7D32; margin: 10px 0;">Ayo Pilih Bagiannya!</h2>
+      <p id="partDesc" style="font-size: 1.45rem; line-height: 1.5;">Tekan gambar akar, batang, daun, bunga, atau buah untuk mengetahui tugasnya.</p>
+    </div>
+  </div>
+  <div class="footer-nav">
+    <button class="btn-3d btn-yellow" onclick="goBack()">⬅️ Kembali</button>
+    <button class="btn-3d btn-teal" onclick="navigateTo('screen-story')">Lanjut: Cerita Tanaman ➡️</button>
+  </div>
+</section>
+
+<!-- 4. MENU VIDEO DAN CERITA -->
+<section id="screen-story" class="screen">
+  <h1 class="section-title">Cerita Pertumbuhan Pohon Buah 📖</h1>
+  <div class="story-box">
+    <div id="storyStepBadge" style="font-size:1.2rem; font-weight:700; color:#0288D1;">Halaman 1 dari 5</div>
+    <div id="storyVisual" class="story-visual">🌱💧</div>
+    <p id="storyText" class="story-text">Ini adalah biji buah kecil. Biji ditanam di dalam tanah yang subur lalu disiram air.</p>
+    <div style="display:flex; justify-content:center; gap:15px; flex-wrap:wrap;">
+      <button class="btn-3d btn-yellow" id="btnPrevStory" onclick="changeStory(-1)">⬅️ Sebelumnya</button>
+      <button class="btn-3d btn-purple" onclick="speakStory()">🔊 Bacakan Cerita</button>
+      <button class="btn-3d btn-orange" id="btnNextStory" onclick="changeStory(1)">Selanjutnya ➡️</button>
+    </div>
+  </div>
+  <div class="footer-nav">
+    <button class="btn-3d btn-yellow" onclick="goBack()">⬅️ Kembali</button>
+    <button class="btn-3d btn-teal" onclick="navigateTo('screen-games')">Lanjut: Permainan Seru ➡️</button>
+  </div>
+</section>
+
+<!-- 5. MENU PERMAINAN INTERAKTIF -->
+<section id="screen-games" class="screen">
+  <h1 class="section-title">Ayo Bermain Sambil Belajar! 🎮</h1>
+  <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-bottom:20px;">
+    <button class="btn-3d btn-orange" onclick="loadGame(0)">1. Tebak Nama</button>
+    <button class="btn-3d btn-teal" onclick="loadGame(1)">2. Cocokkan Buah</button>
+    <button class="btn-3d btn-purple" onclick="loadGame(2)">3. Bagian Tanaman</button>
+    <button class="btn-3d btn-pink" onclick="loadGame(3)">4. Kelompok Warna</button>
+    <button class="btn-3d btn-yellow" onclick="loadGame(4)">5. Benar / Salah</button>
+  </div>
+
+  <div class="game-box">
+    <h2 id="gameTitle" style="color:#6A1B9A; font-size:1.7rem; margin-top:0;">Permainan 1: Tebak Nama Tanaman Buah</h2>
+    <div id="gameVisual" style="font-size:6rem; margin:10px 0;">🍌</div>
+    <p id="gameQuestion" style="font-size:1.5rem; font-weight:700;">Buah apakah ini?</p>
+    <div id="gameOptions" class="options-grid"></div>
+    <div style="margin-top:20px;">
+      <button class="btn-3d btn-teal" onclick="nextGameRound()">🔄 Soal Berikutnya</button>
+    </div>
+  </div>
+
+  <div class="footer-nav">
+    <button class="btn-3d btn-yellow" onclick="goBack()">⬅️ Kembali</button>
+    <button class="btn-3d btn-orange" onclick="navigateTo('screen-quiz-intro')">Lanjut: Kuis Bintang ➡️</button>
+  </div>
+</section>
+
+<!-- 6. MENU KUIS (INPUT NAMA & KELAS) -->
+<section id="screen-quiz-intro" class="screen">
+  <div class="hero-box" style="border-color:#BA68C8;">
+    <div style="font-size:5rem;">🏆🌟</div>
+    <h1 style="color:#6A1B9A; font-size:2.2rem;">Kuis Pintar Tanaman Buah</h1>
+    <p style="font-size:1.35rem;">Isi nama dan kelasmu dulu sebelum mulai kuis ya!</p>
+    <div>
+      <input type="text" id="studentName" class="input-paud" placeholder="Tulis Nama Anak..." required><br>
+      <input type="text" id="studentClass" class="input-paud" placeholder="Kelas (Contoh: TK A / TK B)" required><br>
+      <button class="btn-3d btn-orange btn-start" onclick="startQuiz()">🚀 MULAI KUIS (10 SOAL)</button>
+    </div>
+  </div>
+</section>
+
+<!-- HALAMAN SOAL KUIS -->
+<section id="screen-quiz" class="screen">
+  <div class="game-box" style="border-color:#FF7043;">
+    <div style="display:flex; justify-content:space-between; font-size:1.3rem; font-weight:700; color:#E65100;">
+      <span id="quizProgress">Soal 1 / 10</span>
+      <span id="quizScoreLive">⭐ Bintang: 0</span>
+    </div>
+    <div id="quizVisual" style="font-size:6rem; margin:15px 0;">🍎</div>
+    <p id="quizQuestion" style="font-size:1.55rem; font-weight:700;"></p>
+    <div id="quizOptions" class="options-grid"></div>
+  </div>
+</section>
+
+<!-- 7. HALAMAN PENUTUP & REKAP GOOGLE SPREADSHEET -->
+<section id="screen-closing" class="screen">
+  <div class="hero-box" style="border-color:#66BB6A;">
+    <div style="font-size:5.5rem; animation: float 2s infinite;">🎉🏆🌟🎉</div>
+    <h1 style="font-size:2.4rem; color:#2E7D32;">Hebat! Aku Sudah Mengenal Tanaman Buah.</h1>
+    <p id="closingStudentInfo" style="font-size:1.5rem; font-weight:700; color:#00695C;"></p>
+    
+    <div style="background:#F1F8E9; border-radius:25px; padding:20px; max-width:500px; margin:15px auto; border:3px solid #AED581;">
+      <div id="starRating" style="font-size:3rem; margin-bottom:10px;">⭐⭐⭐⭐⭐</div>
+      <p id="finalScoreText" style="font-size:1.7rem; font-weight:800; color:#E65100; margin:5px 0;">Nilai: 100</p>
+      <p id="finalDetailText" style="font-size:1.3rem; margin:5px 0;">Benar: 10 | Salah: 0</p>
+      <p id="teacherNotePreview" style="font-size:1.2rem; color:#33691E; font-style:italic;"></p>
+    </div>
+
+    <p id="sheetStatus" style="font-size:1.15rem; color:#0277BD; font-weight:700;">⏳ Menyimpan hasil belajar ke Google Spreadsheet...</p>
+
+    <div style="display:flex; gap:15px; justify-content:center; flex-wrap:wrap; margin-top:20px;">
+      <button class="btn-3d btn-orange" onclick="restartAll()">🔄 Ulangi Belajar</button>
+      <button class="btn-3d btn-teal" onclick="goHome()">🏠 Ke Beranda</button>
+    </div>
+  </div>
+</section>
+
+<script>
+// =========================================================================
+// KONFIGURASI INTEGRASI GOOGLE SPREADSHEET & GOOGLE DOCS (GANTI DI SINI)
+// =========================================================================
+const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/GANTI_DENGAN_WEB_APP_URL_ANDA/exec";
+const GOOGLE_DOCS_PANDUAN_URL = "https://docs.google.com/document/d/GANTI_DENGAN_ID_GOOGLE_DOCS_ANDA/edit";
+
+document.getElementById("linkPanduanGuru").href = GOOGLE_DOCS_PANDUAN_URL;
+
+// =========================================================================
+// DATA KONTEN PEMBELAJARAN PAUD
+// =========================================================================
+const fruitsData = [
+  { id: "mangga", name: "Pohon Mangga", emoji: "🥭", desc: "Pohon mangga batangnya besar dan daunnya rimbun. Buahnya manis, kulitnya hijau, dan dagingnya berwarna oranye." },
+  { id: "pisang", name: "Pohon Pisang", emoji: "🍌", desc: "Pohon pisang berdaun lebar dan panjang. Buahnya berwarna kuning saat matang dan tumbuh bersisir." },
+  { id: "jeruk", name: "Pohon Jeruk", emoji: "🍊", desc: "Pohon jeruk tidak terlalu tinggi. Buahnya bulat berwarna oranye atau hijau, rasanya manis dan segar." },
+  { id: "apel", name: "Pohon Apel", emoji: "🍎", desc: "Pohon apel tumbuh di tempat yang sejuk. Buahnya bulat berwarna merah atau hijau, renyah saat digigit." },
+  { id: "jambu", name: "Pohon Jambu", emoji: "🍐", desc: "Pohon jambu mudah dipanjat dan bercabang banyak. Buahnya segar dan kaya vitamin untuk tubuh kita." },
+  { id: "pepaya", name: "Pohon Pepaya", emoji: "🍈", desc: "Pohon pepaya batangnya lurus tanpa cabang. Buahnya lonjong, dagingnya lembut berwarna jingga, bijinya hitam kecil." },
+  { id: "rambutan", name: "Pohon Rambutan", emoji: "🔴", desc: "Pohon rambutan berbuah lebat. Kulit buahnya merah dan memiliki rambut halus, isinya putih manis." },
+  { id: "kelapa", name: "Pohon Kelapa", emoji: "🥥", desc: "Pohon kelapa batangnya tinggi menjulang di pantai. Buahnya besar, airnya segar diminum saat cuaca panas." }
+];
+
+const partsData = {
+  akar: { icon: "🟤", title: "Akar Tanaman", desc: "Akar ada di dalam tanah. Tugasnya minum air dan membuat pohon berdiri kuat tidak mudah roboh." },
+  batang: { icon: "🪵", title: "Batang Pohon", desc: "Batang menopang dahan dan daun agar tegak, serta mengantarkan air dari akar ke seluruh pohon." },
+  daun: { icon: "🍃", title: "Daun Hijau", desc: "Daun berwarna hijau tempat memasak makanan untuk tanaman dengan bantuan sinar matahari." },
+  bunga: { icon: "🌼", title: "Bunga Cantik", desc: "Bunga berwarna cerah dan harum. Bunga inilah yang nanti akan berubah menjadi buah." },
+  buah: { icon: "🍎", title: "Buah Segar", desc: "Buah melindungi biji di dalamnya dan enak dimakan karena penuh vitamin." }
+};
+
+const storyPages = [
+  { visual: "🌱💧", text: "1. Semua berawal dari biji kecil. Biji ditanam di tanah yang gembur lalu disiram air setiap hari." },
+  { visual: "🌿☀️", text: "2. Dengan sinar matahari dan air, biji mulai tumbuh mengeluarkan akar ke bawah dan daun hijau ke atas." },
+  { visual: "🌳🍃", text: "3. Semakin hari, batangnya tumbuh tinggi dan kuat. Daunnya pun semakin rimbun." },
+  { visual: "🌳🌼", text: "4. Setelah pohon besar, muncullah bunga-bunga cantik yang disukai lebah dan kupu-kupu." },
+  { visual: "🌳🍎😋", text: "5. Bunga berubah menjadi buah yang manis dan segar. Buah siap dipetik dan dimakan!" }
+];
+
+const quizQuestions = [
+  { visual: "🍌", q: "Buah berwarna kuning dan berbentuk melengkung ini adalah...", opts: ["Pisang", "Apel", "Kelapa"], ans: "Pisang" },
+  { visual: "🟤", q: "Bagian tanaman yang berada di dalam tanah untuk menyerap air adalah...", opts: ["Daun", "Akar", "Bunga"], ans: "Akar" },
+  { visual: "🥥", q: "Pohon yang batangnya tinggi dan sering tumbuh di dekat pantai adalah...", opts: ["Pohon Kelapa", "Pohon Apel", "Pohon Jambu"], ans: "Pohon Kelapa" },
+  { visual: "🌼", q: "Bagian tanaman yang akan berubah menjadi buah adalah...", opts: ["Akar", "Bunga", "Batang"], ans: "Bunga" },
+  { visual: "🔴", q: "Buah yang kulitnya merah dan memiliki rambut halus disebut...", opts: ["Rambutan", "Mangga", "Pisang"], ans: "Rambutan" },
+  { visual: "🍎", q: "Manakah buah yang berwarna merah dan berbentuk bulat?", opts: ["Pisang", "Apel", "Pepaya"], ans: "Apel" },
+  { visual: "🍃", q: "Bagian pohon yang berwarna hijau dan memasak makanan tanaman adalah...", opts: ["Daun", "Akar", "Biji"], ans: "Daun" },
+  { visual: "🥭", q: "Buah ini dagingnya berwarna oranye, manis, dan kulitnya hijau. Buah apakah ini?", opts: ["Mangga", "Kelapa", "Rambutan"], ans: "Mangga" },
+  { visual: "🌱", q: "Supaya tanaman buah tumbuh subur, kita harus rajin...", opts: ["Menyiramnya", "Memetiknya", "Menginjaknya"], ans: "Menyiramnya" },
+  { visual: "🍊", q: "Buah jeruk berbentuk bulat dan rasanya...", opts: ["Manis Segar", "Pedas", "Asin"], ans: "Manis Segar" }
+];
+
+// =========================================================================
+// AUDIO ENGINE (WEB AUDIO API & SPEECH SYNTHESIS BAHASA INDONESIA)
+// =========================================================================
+let audioEnabled = true;
+let bgmInterval = null;
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function toggleAudio() {
+  audioEnabled = !audioEnabled;
+  document.getElementById("btnSound").textContent = audioEnabled ? "🔊" : "🔇";
+  if (!audioEnabled) {
+    window.speechSynthesis.cancel();
+    stopBGM();
+  } else {
+    startBGM();
+  }
+}
+
+function playTone(freq, type, duration, delay = 0) {
+  if (!audioEnabled) return;
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+  gain.gain.setValueAtTime(0.15, audioCtx.currentTime + delay);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(audioCtx.currentTime + delay);
+  osc.stop(audioCtx.currentTime + delay + duration);
+}
+
+function playCorrectSound() {
+  playTone(523.25, 'sine', 0.15, 0);     // C5
+  playTone(659.25, 'sine', 0.15, 0.12);  // E5
+  playTone(783.99, 'sine', 0.3, 0.24);   // G5
+}
+
+function playWrongSound() {
+  playTone(300, 'triangle', 0.2, 0);
+  playTone(240, 'triangle', 0.3, 0.18);
+}
+
+function startBGM() {
+  if (!audioEnabled || bgmInterval) return;
+  const notes = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 392.00];
+  let idx = 0;
+  bgmInterval = setInterval(() => {
+    if (audioEnabled && document.getElementById("screen-intro").classList.contains("active")) {
+      playTone(notes[idx % notes.length], 'sine', 0.25);
+      idx++;
+    }
+  }, 450);
+}
+
+function stopBGM() {
+  clearInterval(bgmInterval);
+  bgmInterval = null;
+}
+
+function speakText(text) {
+  if (!audioEnabled || !('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'id-ID';
+  utter.rate = 0.95;
+  utter.pitch = 1.15;
+  window.speechSynthesis.speak(utter);
+}
+
+// =========================================================================
+// NAVIGASI HALAMAN
+// =========================================================================
+let historyStack = ['screen-intro'];
+
+function navigateTo(screenId, voicePrompt = "") {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+  
+  if (historyStack[historyStack.length - 1] !== screenId) {
+    historyStack.push(screenId);
+  }
+  document.getElementById("btnBack").style.display = historyStack.length > 1 ? "inline-flex" : "none";
+  if (voicePrompt) speakText(voicePrompt);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goBack() {
+  if (historyStack.length > 1) {
+    historyStack.pop();
+    const prev = historyStack[historyStack.length - 1];
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(prev).classList.add('active');
+    document.getElementById("btnBack").style.display = historyStack.length > 1 ? "inline-flex" : "none";
+  }
+}
+
+function goHome() {
+  historyStack = ['screen-intro', 'screen-menu'];
+  navigateTo('screen-menu', 'Pilih menu belajarmu ya!');
+}
+
+function startAdventure() {
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  startBGM();
+  navigateTo('screen-menu', 'Selamat datang di Petualangan Seru Mengenal Tanaman Buah!');
+}
+
+function showFeedback(isCorrect, customMsg = "") {
+  const banner = document.getElementById("feedbackBanner");
+  if (isCorrect) {
+    playCorrectSound();
+    banner.style.background = "#43A047";
+    banner.textContent = customMsg || "🌟 Hebat! Jawabanmu Benar!";
+    speakText("Hebat! Jawabanmu benar!");
+  } else {
+    playWrongSound();
+    banner.style.background = "#FB8C00";
+    banner.textContent = customMsg || "💛 Ayo Coba Lagi, Kamu Pasti Bisa!";
+    speakText("Ayo coba lagi, kamu pasti bisa!");
+  }
+  banner.style.display = "block";
+  setTimeout(() => { banner.style.display = "none"; }, 1800);
+}
+
+// =========================================================================
+// 2. RENDER TANAMAN BUAH
+// =========================================================================
+function initFruits() {
+  const grid = document.getElementById("fruitGrid");
+  grid.innerHTML = fruitsData.map(f => `
+    <div class="fruit-card" onclick="openFruitModal('${f.id}')">
+      <span class="fruit-emoji">${f.emoji}</span>
+      <div class="fruit-name">${f.name}</div>
+    </div>
+  `).join("");
+}
+
+function openFruitModal(id) {
+  const f = fruitsData.find(item => item.id === id);
+  document.getElementById("modalEmoji").textContent = f.emoji;
+  document.getElementById("modalName").textContent = f.name;
+  document.getElementById("modalDesc").textContent = f.desc;
+  document.getElementById("fruitModal").classList.add("active");
+  
+  const speech = `${f.name}. ${f.desc}`;
+  speakText(speech);
+  document.getElementById("btnReplayVoice").onclick = () => speakText(speech);
+}
+
+function closeFruitModal(e) {
+  if (e.target.id === "fruitModal") {
+    document.getElementById("fruitModal").classList.remove("active");
+  }
+}
+
+// =========================================================================
+// 3. BAGIAN TANAMAN
+// =========================================================================
+function selectPart(partKey) {
+  const p = partsData[partKey];
+  playTone(587.33, 'sine', 0.15);
+  document.getElementById("partIcon").textContent = p.icon;
+  document.getElementById("partTitle").textContent = p.title;
+  document.getElementById("partDesc").textContent = p.desc;
+  speakText(`${p.title}. ${p.desc}`);
+}
+
+// =========================================================================
+// 4. CERITA PERTUMBUHAN TANAMAN
+// =========================================================================
+let currentStoryIdx = 0;
+
+function renderStory() {
+  const s = storyPages[currentStoryIdx];
+  document.getElementById("storyStepBadge").textContent = `Halaman ${currentStoryIdx + 1} dari ${storyPages.length}`;
+  document.getElementById("storyVisual").textContent = s.visual;
+  document.getElementById("storyText").textContent = s.text;
+  document.getElementById("btnPrevStory").disabled = currentStoryIdx === 0;
+  document.getElementById("btnNextStory").disabled = currentStoryIdx === storyPages.length - 1;
+}
+
+function changeStory(dir) {
+  currentStoryIdx = Math.max(0, Math.min(storyPages.length - 1, currentStoryIdx + dir));
+  renderStory();
+  speakStory();
+}
+
+function speakStory() {
+  speakText(storyPages[currentStoryIdx].text);
+}
+
+// =========================================================================
+// 5. PERMAINAN INTERAKTIF (5 MINI GAMES)
+// =========================================================================
+let currentGameType = 0;
+let currentCorrectAnswer = "";
+
+const miniGames = [
+  {
+    title: "Permainan 1: Tebak Nama Tanaman Buah",
+    generate: () => {
+      const target = fruitsData[Math.floor(Math.random() * fruitsData.length)];
+      const others = fruitsData.filter(f => f.id !== target.id).sort(() => 0.5 - Math.random()).slice(0, 2);
+      const opts = [target.name, others[0].name, others[1].name].sort(() => 0.5 - Math.random());
+      return { visual: target.emoji, q: "Tanaman buah apakah ini?", opts, ans: target.name };
+    }
+  },
+  {
+    title: "Permainan 2: Cocokkan Buah dengan Tanamannya",
+    generate: () => {
+      const target = fruitsData[Math.floor(Math.random() * fruitsData.length)];
+      const others = fruitsData.filter(f => f.id !== target.id).sort(() => 0.5 - Math.random()).slice(0, 2);
+      const opts = [`${target.emoji} Buah ${target.id.toUpperCase()}`, `${others[0].emoji} Buah ${others[0].id.toUpperCase()}`, `${others[1].emoji} Buah ${others[1].id.toUpperCase()}`].sort(() => 0.5 - Math.random());
+      return { visual: "🌳", q: `Manakah buah dari ${target.name}?`, opts, ans: `${target.emoji} Buah ${target.id.toUpperCase()}` };
+    }
+  },
+  {
+    title: "Permainan 3: Pilih Bagian Tanaman yang Benar",
+    generate: () => {
+      const list = [
+        { v: "🟤", q: "Bagian yang ada di dalam tanah untuk minum air adalah...", a: "Akar", o: ["Akar", "Buah", "Bunga"] },
+        { v: "🍃", q: "Bagian yang berwarna hijau di dahan pohon adalah...", a: "Daun", o: ["Batang", "Daun", "Akar"] },
+        { v: "🌼", q: "Bagian cantik yang akan berubah menjadi buah adalah...", a: "Bunga", o: ["Akar", "Batang", "Bunga"] }
+      ];
+      const item = list[Math.floor(Math.random() * list.length)];
+      return { visual: item.v, q: item.q, opts: item.o, ans: item.a };
+    }
+  },
+  {
+    title: "Permainan 4: Kelompokkan Buah Berdasarkan Warna",
+    generate: () => {
+      const list = [
+        { v: "🎨🔴", q: "Pilih buah yang kulitnya berwarna MERAH!", a: "🍎 Apel", o: ["🍎 Apel", "🍌 Pisang", "🥥 Kelapa"] },
+        { v: "🎨🟡", q: "Pilih buah yang kulitnya berwarna KUNING!", a: "🍌 Pisang", o: ["🍎 Apel", "🍌 Pisang", "🔴 Rambutan"] },
+        { v: "🎨🟠", q: "Pilih buah yang berwarna ORANYE!", a: "🍊 Jeruk", o: ["🍊 Jeruk", "🥥 Kelapa", "🍌 Pisang"] }
+      ];
+      const item = list[Math.floor(Math.random() * list.length)];
+      return { visual: item.v, q: item.q, opts: item.o, ans: item.a };
+    }
+  },
+  {
+    title: "Permainan 5: Permainan Benar atau Salah",
+    generate: () => {
+      const list = [
+        { v: "🍌", q: "Buah pisang berwarna kuning saat matang.", a: "✔️ BENAR", o: ["✔️ BENAR", "❌ SALAH"] },
+        { v: "🥥", q: "Pohon kelapa batangnya sangat pendek seperti rumput.", a: "❌ SALAH", o: ["✔️ BENAR", "❌ SALAH"] },
+        { v: "🌱", q: "Tanaman membutuhkan air dan matahari agar tumbuh subur.", a: "✔️ BENAR", o: ["✔️ BENAR", "❌ SALAH"] }
+      ];
+      const item = list[Math.floor(Math.random() * list.length)];
+      return { visual: item.v, q: item.q, opts: item.o, ans: item.a };
+    }
+  }
+];
+
+function loadGame(typeIdx) {
+  currentGameType = typeIdx;
+  nextGameRound();
+}
+
+function nextGameRound() {
+  const g = miniGames[currentGameType];
+  const data = g.generate();
+  currentCorrectAnswer = data.ans;
+  
+  document.getElementById("gameTitle").textContent = g.title;
+  document.getElementById("gameVisual").textContent = data.visual;
+  document.getElementById("gameQuestion").textContent = data.q;
+  
+  const optContainer = document.getElementById("gameOptions");
+  optContainer.innerHTML = data.opts.map(opt => `
+    <button class="option-btn" onclick="checkGameAnswer(this, '${opt}')">${opt}</button>
+  `).join("");
+  speakText(data.q);
+}
+
+function checkGameAnswer(btn, selected) {
+  if (selected === currentCorrectAnswer) {
+    btn.classList.add("correct");
+    showFeedback(true);
+    setTimeout(nextGameRound, 1400);
+  } else {
+    btn.classList.add("wrong");
+    showFeedback(false);
+  }
+}
+
+// =========================================================================
+// 6. KUIS 10 PERTANYAAN & PENILAIAN OTOMATIS
+// =========================================================================
+let quizIdx = 0;
+let correctCount = 0;
+let wrongCount = 0;
+let studentInfo = { name: "", className: "" };
+
+function startQuiz() {
+  const nameVal = document.getElementById("studentName").value.trim();
+  const classVal = document.getElementById("studentClass").value.trim();
+  if (!nameVal || !classVal) {
+    showFeedback(false, "✏️ Isi Nama dan Kelas Dulu Ya!");
+    return;
+  }
+  studentInfo = { name: nameVal, className: classVal };
+  quizIdx = 0;
+  correctCount = 0;
+  wrongCount = 0;
+  navigateTo('screen-quiz');
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const qData = quizQuestions[quizIdx];
+  document.getElementById("quizProgress").textContent = `Soal ${quizIdx + 1} / ${quizQuestions.length}`;
+  document.getElementById("quizScoreLive").textContent = `⭐ Bintang: ${correctCount}`;
+  document.getElementById("quizVisual").textContent = qData.visual;
+  document.getElementById("quizQuestion").textContent = qData.q;
+  
+  const optBox = document.getElementById("quizOptions");
+  optBox.innerHTML = qData.opts.map(opt => `
+    <button class="option-btn" onclick="answerQuiz(this, '${opt}')">${opt}</button>
+  `).join("");
+  speakText(qData.q);
+}
+
+function answerQuiz(btn, selected) {
+  // Nonaktifkan semua tombol sementara agar tidak double-klik
+  document.querySelectorAll('#quizOptions .option-btn').forEach(b => b.disabled = true);
+  
+  const isRight = selected === quizQuestions[quizIdx].ans;
+  if (isRight) {
+    btn.classList.add("correct");
+    correctCount++;
+    showFeedback(true);
+  } else {
+    btn.classList.add("wrong");
+    wrongCount++;
+    showFeedback(false, `💛 Jawabannya: ${quizQuestions[quizIdx].ans}`);
+  }
+
+  setTimeout(() => {
+    quizIdx++;
+    if (quizIdx < quizQuestions.length) {
+      renderQuizQuestion();
+    } else {
+      finishQuiz();
+    }
+  }, 1500);
+}
+
+// =========================================================================
+// 7. HALAMAN PENUTUP & KIRIM DATA KE GOOGLE SPREADSHEET
+// =========================================================================
+function finishQuiz() {
+  navigateTo('screen-closing', 'Hebat! Aku Sudah Mengenal Tanaman Buah!');
+  const score = correctCount * 10;
+  
+  let stars = "⭐⭐⭐";
+  let note = "Anak mulai mengenal nama dan bagian tanaman buah dengan pendampingan.";
+  if (score >= 90) {
+    stars = "⭐⭐⭐⭐⭐";
+    note = "Sangat berkembang baik! Anak mampu mengenal jenis dan bagian tanaman buah secara mandiri.";
+  } else if (score >= 70) {
+    stars = "⭐⭐⭐⭐";
+    note = "Berkembang sesuai harapan! Anak mampu menyebutkan sebagian besar tanaman buah dengan baik.";
+  }
+
+  document.getElementById("closingStudentInfo").textContent = `${studentInfo.name} — Kelas ${studentInfo.className}`;
+  document.getElementById("starRating").textContent = stars;
+  document.getElementById("finalScoreText").textContent = `Nilai: ${score}`;
+  document.getElementById("finalDetailText").textContent = `Benar: ${correctCount} | Salah: ${wrongCount}`;
+  document.getElementById("teacherNotePreview").textContent = `Catatan: ${note}`;
+
+  sendToGoogleSheet({
+    nama: studentInfo.name,
+    kelas: studentInfo.className,
+    tanggal: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' }),
+    skor: score,
+    benar: correctCount,
+    salah: wrongCount,
+    catatan: note
+  });
+}
+
+function sendToGoogleSheet(payload) {
+  const statusEl = document.getElementById("sheetStatus");
+  if (GOOGLE_APPS_SCRIPT_URL.includes("GANTI_DENGAN")) {
+    statusEl.textContent = "ℹ️ Mode Offline: Tautan Google Spreadsheet belum diatur oleh guru.";
+    return;
+  }
+
+  fetch(GOOGLE_APPS_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  })
+  .then(() => {
+    statusEl.style.color = "#2E7D32";
+    statusEl.textContent = "✅ Hasil belajar berhasil disimpan ke Google Spreadsheet!";
+  })
+  .catch(() => {
+    statusEl.style.color = "#C62828";
+    statusEl.textContent = "⚠️ Gagal mengirim data. Periksa koneksi internet.";
+  });
+}
+
+function restartAll() {
+  historyStack = ['screen-intro'];
+  navigateTo('screen-intro');
+}
+
+// Inisialisasi Awal
+initFruits();
+renderStory();
+loadGame(0);
+</script>
+</body>
+</html>
